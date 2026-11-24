@@ -1,0 +1,3 @@
+.env
+alpine-make-vm-image/
+zabbix-traefik-letsencrypt-docker-compose/
