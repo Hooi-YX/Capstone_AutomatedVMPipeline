@@ -1,0 +1,289 @@
+#!/bin/sh
+
+# ============================================================
+# Configuration
+# ============================================================
+
+IMAGE_URL="http://10.0.50.1:8080/my-alpine-zabbix.qcow2"
+TARGET_DISK="/dev/vda"
+
+STATIC_IP="10.0.50.100"
+NETMASK="24"
+SERVER_IP="10.0.50.1"
+
+# IMPORTANT: Set this to the exact size of your raw image in bytes.
+# Obtain it with: stat -c %s my-alpine-zabbix.raw
+EXPECTED_BYTES=106889216
+
+# ============================================================
+# Helpers
+# ============================================================
+
+fail() {
+    echo
+    echo "FATAL: $*"
+    echo "Dropping to emergency shell. Inspect before rebooting."
+    exec busybox sh
+}
+
+echo "=========================================="
+echo " Alpine PXE Image Deployment"
+echo "=========================================="
+
+# ============================================================
+# Mount essential filesystems
+# ============================================================
+
+busybox mkdir -p /proc /sys /dev /tmp /run
+
+busybox mount -t proc proc /proc || fail "Cannot mount proc"
+busybox mount -t sysfs sysfs /sys || fail "Cannot mount sysfs"
+busybox mount -t devtmpfs devtmpfs /dev || fail "Cannot mount devtmpfs"
+
+# ============================================================
+# Load required VirtIO drivers
+# ============================================================
+
+echo ">> Loading VirtIO drivers..."
+
+modprobe virtio_net || fail "Cannot load virtio_net"
+modprobe virtio_blk || fail "Cannot load virtio_blk"
+
+busybox sleep 2
+
+# ============================================================
+# Find network interface
+# ============================================================
+
+IFACE=""
+
+for path in /sys/class/net/*; do
+    [ -e "$path" ] || continue
+
+    iface="${path##*/}"
+
+    if [ "$iface" != "lo" ]; then
+        IFACE="$iface"
+        break
+    fi
+done
+
+[ -n "$IFACE" ] || fail "No network interface detected"
+
+echo ">> Network interface: $IFACE"
+
+busybox ip link set "$IFACE" up || fail "Cannot bring up $IFACE"
+
+# ============================================================
+# Load packet socket support
+# ============================================================
+
+echo ">> Loading VirtIO drivers..."
+
+/sbin/modprobe virtio_net || fail "Cannot load virtio_net"
+/sbin/modprobe virtio_blk || fail "Cannot load virtio_blk"
+
+echo ">> Loading packet socket support..."
+
+/sbin/modprobe af_packet || fail "Cannot load af_packet"
+
+# ============================================================
+# DHCP configuration script
+# ============================================================
+
+busybox cat > /etc/udhcpc.script <<'DHCP'
+#!/bin/sh
+
+case "$1" in
+    deconfig)
+        busybox ip addr flush dev "$interface"
+        ;;
+
+    bound|renew)
+        # Convert dotted subnet mask into CIDR prefix.
+        prefix=0
+        old_ifs="$IFS"
+        IFS=.
+        set -- $subnet
+        IFS="$old_ifs"
+
+        for octet in "$@"; do
+            case "$octet" in
+                255) bits=8 ;;
+                254) bits=7 ;;
+                252) bits=6 ;;
+                248) bits=5 ;;
+                240) bits=4 ;;
+                224) bits=3 ;;
+                192) bits=2 ;;
+                128) bits=1 ;;
+                0)   bits=0 ;;
+                *)   bits=0 ;;
+            esac
+            prefix=$((prefix + bits))
+        done
+
+        busybox ip addr flush dev "$interface"
+        busybox ip addr add "$ip/$prefix" dev "$interface" || exit 1
+
+        if [ -n "$router" ]; then
+            set -- $router
+            busybox ip route replace default via "$1" dev "$interface"
+        fi
+
+        if [ -n "$dns" ]; then
+            mkdir -p /etc
+            : > /etc/resolv.conf
+            for server in $dns; do
+                echo "nameserver $server" >> /etc/resolv.conf
+            done
+        fi
+        ;;
+esac
+
+exit 0
+DHCP
+
+# ============================================================
+# Obtain DHCP lease
+# ============================================================
+
+echo ">> Requesting DHCP lease..."
+
+busybox udhcpc -f -q -n \
+    -i "$IFACE" \
+    -s /etc/udhcpc.script \
+    || fail "DHCP request failed"
+
+busybox ip addr show "$IFACE"
+busybox ip route
+
+# ============================================================
+# Configure temporary static IP
+# ============================================================
+
+echo ">> Configuring temporary static IP..."
+
+busybox ip addr flush dev "$IFACE"
+
+busybox ip addr add "$STATIC_IP/$NETMASK" dev "$IFACE" || fail "Cannot assign static IP"
+
+busybox ip link show "$IFACE"
+busybox ip addr show "$IFACE"
+
+# ============================================================
+# Verify connectivity to PXE server
+# ============================================================
+
+echo ">> Testing connectivity to $SERVER_IP..."
+
+PING_OK=0
+
+for attempt in 1 2 3 4 5; do
+echo "   Ping attempt $attempt..."
+
+if busybox ping -c 1 -W 2 "$SERVER_IP"; then
+    PING_OK=1
+    break
+fi
+
+busybox sleep 1
+
+done
+
+[ "$PING_OK" -eq 1 ] || fail "Cannot reach HTTP server at $SERVER_IP"
+
+echo ">> Network connectivity verified!"
+
+# ============================================================
+# Check target disk
+# ============================================================
+
+echo ">> Checking target disk..."
+
+i=0
+while [ ! -b "$TARGET_DISK" ] && [ "$i" -lt 10 ]; do
+    busybox sleep 1
+    i=$((i + 1))
+done
+
+[ -b "$TARGET_DISK" ] || fail "$TARGET_DISK not found"
+
+echo ">> Target disk detected: $TARGET_DISK"
+
+
+# ============================================================
+# Download QCOW2 image
+# ============================================================
+
+QCOW2_FILE="/tmp/my-alpine-zabbix.qcow2"
+
+echo ">> Downloading QCOW2 image..."
+echo "   URL: $IMAGE_URL"
+
+busybox wget -O "$QCOW2_FILE" "$IMAGE_URL" \
+    || fail "QCOW2 download failed"
+
+# ============================================================
+# Validate QCOW2 image
+# ============================================================
+
+echo ">> Checking downloaded image..."
+
+[ -s "$QCOW2_FILE" ] || fail "Downloaded image is empty"
+
+qemu-img info "$QCOW2_FILE" \
+    || fail "Invalid QCOW2 image"
+
+# ============================================================
+# Convert QCOW2 to RAW
+# ============================================================
+
+RAW_FILE="/tmp/my-alpine-zabbix.raw"
+
+echo ">> Converting QCOW2 to RAW..."
+
+qemu-img convert \
+    -p \
+    -f qcow2 \
+    -O raw \
+    "$QCOW2_FILE" \
+    "$RAW_FILE" \
+    || fail "QCOW2 to RAW conversion failed"
+
+[ -s "$RAW_FILE" ] || fail "RAW image is empty"
+
+# ============================================================
+# Write RAW image to target disk
+# ============================================================
+
+echo ">> Writing RAW image to $TARGET_DISK..."
+
+busybox dd \
+    if="$RAW_FILE" \
+    of="$TARGET_DISK" \
+    bs=4M \
+    conv=fsync \
+    || fail "Disk write failed"
+
+busybox sync
+
+echo ">> Disk deployment completed!"
+
+# ============================================================
+# Cleanup
+# ============================================================
+
+busybox rm -f "$QCOW2_FILE" "$RAW_FILE"
+
+echo "=========================================="
+echo " Deployment successful"
+echo "=========================================="
+
+busybox sync
+busybox sleep 3
+
+busybox poweroff -f
+
+# PID 1 must not exit if reboot fails.
+exec busybox sh

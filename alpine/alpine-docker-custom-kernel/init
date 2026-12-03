@@ -1,0 +1,44 @@
+#!/bin/sh
+# BusyBox-compatible deploy init
+
+IMAGE_URL="http://10.0.50.1:8080/my-alpine-zabbix.raw"     # .raw, not .qcow2
+TARGET_DISK="/dev/vda"
+EXPECTED_BYTES=0        # set to `stat -c %s .../my-alpine-zabbix.raw`; 0 = skip check
+
+mount -t proc proc /proc
+mount -t sysfs sys /sys
+mount -t devtmpfs dev /dev
+
+# Bring up network
+for iface in eth0 ens3 enp0s3; do
+    if ip link show "$iface" >/dev/null 2>&1; then
+        ip link set "$iface" up
+        udhcpc -i "$iface" -q -n
+        break
+    fi
+done
+
+# Sanity: target disk exists
+if [ ! -b "$TARGET_DISK" ]; then
+    echo "FATAL: $TARGET_DISK not present"
+    sleep 300
+fi
+
+echo ">> Downloading $IMAGE_URL -> $TARGET_DISK"
+busybox wget -O - "$IMAGE_URL" \
+    | busybox dd of="$TARGET_DISK" bs=4M conv=fsync 2>/tmp/dd.log
+rc=$?
+
+written=$(sed -n 's/^\([0-9][0-9]*\) bytes.*/\1/p' /tmp/dd.log | tail -1)
+echo ">> dd rc=$rc bytes_written=${written:-?}"
+
+if [ "$rc" -ne 0 ] \
+   || { [ "$EXPECTED_BYTES" -gt 0 ] && [ "${written:-0}" != "$EXPECTED_BYTES" ]; }; then
+    echo "FATAL: deploy failed (rc=$rc written=${written:-?} expected=$EXPECTED_BYTES)"
+    echo "     sleeping 5 min for inspection — do NOT auto-reboot"
+    sleep 300
+fi
+
+sync
+echo ">> Success — rebooting"
+reboot -f
