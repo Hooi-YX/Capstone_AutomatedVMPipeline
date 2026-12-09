@@ -1,4 +1,2 @@
 .env
-alpine/alpine-make-vm-image/
-zabbix-traefik-letsencrypt-docker-compose/
 alpine/alpine-docker-custom-kernel/output/
