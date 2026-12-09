@@ -1,3 +1,6 @@
 [submodule "zabbix-traefik-letsencrypt-docker-compose"]
 	path = zabbix-traefik-letsencrypt-docker-compose
 	url = https://github.com/heyvaldemar/zabbix-traefik-letsencrypt-docker-compose
+[submodule "alpine/alpine-make-vm-image"]
+	path = alpine/alpine-make-vm-image
+	url = https://github.com/alpinelinux/alpine-make-vm-image
