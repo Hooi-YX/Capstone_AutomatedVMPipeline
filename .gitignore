@@ -1,4 +1,5 @@
 .env
-alpine/alpine-docker-custom-kernel/output/
 *.iso
 *.qcow2
+artifacts/
+output
