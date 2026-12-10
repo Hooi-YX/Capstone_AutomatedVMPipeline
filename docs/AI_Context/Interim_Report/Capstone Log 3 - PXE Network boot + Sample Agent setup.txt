@@ -1,0 +1,31 @@
+This part is still WIP - I have set up PXE (Preboot eXecution Environment) and TFTP (Trivial File Transfer Protocol) work together to boot a computer over a wired network without a local drive or USB stick. Using Dnsmasq as it combines DHCP, PXE network boot options, and a lightweight TFTP server into a single daemon—making network booting (like PXE) much easier to set up and manage.
+
+
+I successfully deployed a custom alpine kernel with mkinitfs via the command line (qm). The init script downloads an custom alpine virtual image (.qcow2) with zabbix agent embedded*. Although the boot still does not work. The full process is as below
+
+PXE boot
+
+Download kernel and initramfs
+Alpine initramfs starts
+
+Executes your custom /init script
+Obtain IP address
+
+DHCP using udhcpc
+Download raw image
+
+HTTP: 10.0.50.1:8080/my-alpine-zabbix.raw
+Write image to /dev/vda
+
+Using dd
+Reboot
+
+Boot from the newly deployed disk
+
+*A custom alpine image is necessary as I dont want the unnecessary hassle of setting up an initial connection to the internet to download zabbix agent package when the agent VM boots up.
+
+The server that hosts the custom alpine virtual image is hosted on the host (PXE - vmbr1), therefore a temporary IP is also setup in the init script.
+
+Init_custom is the init file for additional context
+
+

@@ -1,0 +1,383 @@
+<mxfile host="app.diagrams.net" pages="5">
+  <diagram name="3.1. System Architecture" id="-w5HuuMpR7nkJQLo-3yI">
+    <mxGraphModel dx="1129" dy="842" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="a8LhnMN9CrLXcXybklsS-15" edge="1" parent="1" source="a8LhnMN9CrLXcXybklsS-1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=blockThin;endFill=1;endSize=7;" target="a8LhnMN9CrLXcXybklsS-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a8LhnMN9CrLXcXybklsS-16" connectable="0" parent="a8LhnMN9CrLXcXybklsS-15" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="VM request&lt;div&gt;(SSH)&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.3643" as="geometry">
+            <mxPoint x="19" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a8LhnMN9CrLXcXybklsS-1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#9DB8F2;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="Administrator" vertex="1">
+          <mxGeometry height="60" width="120" x="20" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="a8LhnMN9CrLXcXybklsS-14" connectable="0" parent="1" style="group" value="" vertex="1">
+          <mxGeometry height="140" width="290" x="289" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="a8LhnMN9CrLXcXybklsS-3" parent="a8LhnMN9CrLXcXybklsS-14" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#9DB8F2;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(27, 31, 36), rgb(207, 211, 215));&quot;&gt;Orchestration &amp;amp; Automation Layer&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="140" width="290" as="geometry" />
+        </mxCell>
+        <mxCell id="a8LhnMN9CrLXcXybklsS-4" parent="a8LhnMN9CrLXcXybklsS-14" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#9DB8F2;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="Terraform (IaC)" vertex="1">
+          <mxGeometry height="40" width="160" x="65" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="a8LhnMN9CrLXcXybklsS-5" parent="a8LhnMN9CrLXcXybklsS-14" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#9DB8F2;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="Ansible (Configuration Management)" vertex="1">
+          <mxGeometry height="40" width="160" x="65" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="a8LhnMN9CrLXcXybklsS-19" connectable="0" parent="1" style="group" value="" vertex="1">
+          <mxGeometry height="290" width="610" x="30" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="a8LhnMN9CrLXcXybklsS-6" parent="a8LhnMN9CrLXcXybklsS-19" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#9DB8F2;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="&amp;nbsp; &amp;nbsp; Virtualization Infrastructure (Replaces ESXi)&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp;&amp;nbsp;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="260" width="450" x="80" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="a8LhnMN9CrLXcXybklsS-7" parent="a8LhnMN9CrLXcXybklsS-19" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#9DB8F2;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="Proxmox VE / KVM Cluster&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="220" width="427" x="91.5" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="a8LhnMN9CrLXcXybklsS-8" parent="a8LhnMN9CrLXcXybklsS-19" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#9DB8F2;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="Deployed Virtual Machines&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="160" width="396.5" x="106.75" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="a8LhnMN9CrLXcXybklsS-9" parent="a8LhnMN9CrLXcXybklsS-19" style="whiteSpace=wrap;html=1;aspect=fixed;strokeColor=#9DB8F2;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="VM1" vertex="1">
+          <mxGeometry height="60" width="60" x="116.91666666666666" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="a8LhnMN9CrLXcXybklsS-17" parent="a8LhnMN9CrLXcXybklsS-19" style="whiteSpace=wrap;html=1;aspect=fixed;strokeColor=#9DB8F2;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="VM2" vertex="1">
+          <mxGeometry height="60" width="60" x="192.14999999999998" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="a8LhnMN9CrLXcXybklsS-18" parent="a8LhnMN9CrLXcXybklsS-19" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#9DB8F2;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="Cloud-Init &amp;amp; Ansible Script: Install Zabbix Agent" vertex="1">
+          <mxGeometry height="60" width="162.66666666666666" x="273.4833333333333" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="a8LhnMN9CrLXcXybklsS-21" edge="1" parent="1" source="a8LhnMN9CrLXcXybklsS-4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=blockThin;endFill=1;endSize=7;" target="a8LhnMN9CrLXcXybklsS-7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a8LhnMN9CrLXcXybklsS-22" connectable="0" parent="a8LhnMN9CrLXcXybklsS-21" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Provision VM from Template" vertex="1">
+          <mxGeometry relative="1" x="0.1111" y="3" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a8LhnMN9CrLXcXybklsS-23" edge="1" parent="1" source="a8LhnMN9CrLXcXybklsS-5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.75;entryY=0;entryDx=0;entryDy=0;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=blockThin;endFill=1;endSize=7;" target="a8LhnMN9CrLXcXybklsS-8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a8LhnMN9CrLXcXybklsS-25" connectable="0" parent="a8LhnMN9CrLXcXybklsS-23" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Post-Deploy Configuration" vertex="1">
+          <mxGeometry relative="1" x="-0.3801" y="3" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a8LhnMN9CrLXcXybklsS-29" connectable="0" parent="1" style="group" value="" vertex="1">
+          <mxGeometry height="365" width="260" x="730" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="a8LhnMN9CrLXcXybklsS-10" parent="a8LhnMN9CrLXcXybklsS-29" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#9DB8F2;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="Monitoring System Zabbix&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="365" width="260" as="geometry" />
+        </mxCell>
+        <mxCell id="a8LhnMN9CrLXcXybklsS-28" connectable="0" parent="a8LhnMN9CrLXcXybklsS-29" style="group" value="" vertex="1">
+          <mxGeometry height="290" width="133" x="7" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="a8LhnMN9CrLXcXybklsS-26" parent="a8LhnMN9CrLXcXybklsS-28" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#9DB8F2;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="" vertex="1">
+          <mxGeometry height="290" width="133" as="geometry" />
+        </mxCell>
+        <mxCell id="a8LhnMN9CrLXcXybklsS-11" parent="a8LhnMN9CrLXcXybklsS-28" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#9DB8F2;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="Zabbix Server" vertex="1">
+          <mxGeometry height="51.17647058823529" width="119.99999999999999" x="6.499999999999999" y="12.794117647058822" as="geometry" />
+        </mxCell>
+        <mxCell id="a8LhnMN9CrLXcXybklsS-27" parent="a8LhnMN9CrLXcXybklsS-28" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#9DB8F2;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="Zabbix Web UI" vertex="1">
+          <mxGeometry height="51.17647058823529" width="119.99999999999999" x="6.499999999999999" y="76.76470588235293" as="geometry" />
+        </mxCell>
+        <mxCell id="a8LhnMN9CrLXcXybklsS-12" parent="a8LhnMN9CrLXcXybklsS-29" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;strokeColor=#B9A6F0;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#F3EEFF;" value="Zabbix Database" vertex="1">
+          <mxGeometry height="80" width="60" x="170" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="a8LhnMN9CrLXcXybklsS-34" edge="1" parent="a8LhnMN9CrLXcXybklsS-29" source="a8LhnMN9CrLXcXybklsS-11" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=blockThin;endFill=1;endSize=7;" target="a8LhnMN9CrLXcXybklsS-12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a8LhnMN9CrLXcXybklsS-30" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=blockThin;endFill=1;endSize=7;" target="a8LhnMN9CrLXcXybklsS-11">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="466.1500000000001" y="460" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a8LhnMN9CrLXcXybklsS-31" connectable="0" parent="a8LhnMN9CrLXcXybklsS-30" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Zabbix Auto-Registration" vertex="1">
+          <mxGeometry relative="1" x="-0.0012" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a8LhnMN9CrLXcXybklsS-32" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=blockThin;endFill=1;endSize=7;" target="a8LhnMN9CrLXcXybklsS-27">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="533.25" y="485" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a8LhnMN9CrLXcXybklsS-33" connectable="0" parent="a8LhnMN9CrLXcXybklsS-32" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Performance Historical Data" vertex="1">
+          <mxGeometry relative="1" x="-0.3756" y="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Kd2QQzl4Ou1GWr338bpY-95" parent="1" style="image;aspect=fixed;html=1;align=center;shadow=0;dashed=0;image=img/lib/allied_telesis/computer_and_terminals/Personal_Computer.svg;points=[[0.5,0.102,0],[0.5,0.932,0],[0.172,0.5,0],[0.997,0.576,0],[0.993,0.323,0],[0.993,0.832,0],[0,0.782,0],[0.173,0.033,0]];labelPerimeter=1;" value="Fleet VM&lt;div&gt;(awaitng OS)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="61.800000000000004" width="45.6" x="2645.6" y="1783.2" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="oA-vCNxBuwW9l8w5ovyp" name="3.2. Network Architecture">
+    <mxGraphModel dx="1529" dy="442" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="iMK47A4YJ97uwayy1LBZ-1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#9DB8F2;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="&lt;b&gt;&amp;nbsp; &amp;nbsp;Proxmox VE Host&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp;&amp;nbsp;&lt;/b&gt;&lt;div&gt;&lt;b&gt;&lt;br&gt;&lt;/b&gt;&lt;/div&gt;&lt;div&gt;&lt;b&gt;&lt;br&gt;&lt;/b&gt;&lt;/div&gt;&lt;div&gt;&lt;b&gt;&lt;br&gt;&lt;/b&gt;&lt;/div&gt;&lt;div&gt;&lt;b&gt;&lt;br&gt;&lt;/b&gt;&lt;/div&gt;&lt;div&gt;&lt;b&gt;&lt;br&gt;&lt;/b&gt;&lt;/div&gt;&lt;div&gt;&lt;b&gt;&lt;br&gt;&lt;/b&gt;&lt;/div&gt;&lt;div&gt;&lt;b&gt;&lt;br&gt;&lt;/b&gt;&lt;/div&gt;&lt;div&gt;&lt;b&gt;&lt;br&gt;&lt;/b&gt;&lt;/div&gt;&lt;div&gt;&lt;b&gt;&lt;br&gt;&lt;/b&gt;&lt;/div&gt;&lt;div&gt;&lt;b&gt;&lt;br&gt;&lt;/b&gt;&lt;/div&gt;&lt;div&gt;&lt;b&gt;&lt;br&gt;&lt;/b&gt;&lt;/div&gt;&lt;div&gt;&lt;b&gt;&lt;br&gt;&lt;/b&gt;&lt;/div&gt;&lt;div&gt;&lt;b&gt;&lt;br&gt;&lt;/b&gt;&lt;/div&gt;&lt;div&gt;&lt;b&gt;&lt;br&gt;&lt;/b&gt;&lt;/div&gt;&lt;div&gt;&lt;b&gt;&lt;br&gt;&lt;/b&gt;&lt;/div&gt;&lt;div&gt;&lt;b&gt;&lt;br&gt;&lt;/b&gt;&lt;/div&gt;&lt;div&gt;&lt;b&gt;&lt;br&gt;&lt;/b&gt;&lt;/div&gt;&lt;div&gt;&lt;b&gt;&lt;br&gt;&lt;/b&gt;&lt;/div&gt;&lt;div&gt;&lt;b&gt;&lt;br&gt;&lt;/b&gt;&lt;/div&gt;&lt;div&gt;&lt;b&gt;&lt;br&gt;&lt;/b&gt;&lt;/div&gt;&lt;div&gt;&lt;b&gt;&lt;br&gt;&lt;/b&gt;&lt;/div&gt;&lt;div&gt;&lt;b&gt;&lt;br&gt;&lt;/b&gt;&lt;/div&gt;&lt;div&gt;&lt;b&gt;&lt;br&gt;&lt;/b&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="430" width="520" x="349.85" y="574.8" as="geometry" />
+        </mxCell>
+        <mxCell id="iMK47A4YJ97uwayy1LBZ-2" edge="1" parent="1" source="iMK47A4YJ97uwayy1LBZ-3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=blockThin;endFill=1;endSize=7;" target="iMK47A4YJ97uwayy1LBZ-5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="iMK47A4YJ97uwayy1LBZ-3" parent="1" style="image;aspect=fixed;perimeter=ellipsePerimeter;html=1;align=center;shadow=0;dashed=0;spacingTop=3;image=img/lib/active_directory/internet_cloud.svg;points=[[0.522,0,0],[0.57,1,0],[0,0.562,0],[1,0.556,0],[0.905,0.274,0],[0.917,0.785,0],[0.1,0.872,0],[0.14,0.151,0]];labelPerimeter=1;" value="Internet" vertex="1">
+          <mxGeometry height="100.8" width="160" x="-68" y="714.8" as="geometry" />
+        </mxCell>
+        <mxCell id="iMK47A4YJ97uwayy1LBZ-4" edge="1" parent="1" source="iMK47A4YJ97uwayy1LBZ-5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=blockThin;endFill=1;endSize=7;" target="iMK47A4YJ97uwayy1LBZ-7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="iMK47A4YJ97uwayy1LBZ-5" parent="1" style="image;html=1;image=img/lib/clip_art/networking/Router_Icon_128x128.png;labelPerimeter=1;" value="Gateway Router&lt;div&gt;x.x.61.169&lt;/div&gt;" vertex="1">
+          <mxGeometry height="110" width="110" x="149.85" y="710.1999999999999" as="geometry" />
+        </mxCell>
+        <mxCell id="iMK47A4YJ97uwayy1LBZ-6" connectable="0" parent="1" style="group" value="" vertex="1">
+          <mxGeometry height="160" width="150" x="383.35" y="624.8" as="geometry" />
+        </mxCell>
+        <mxCell id="iMK47A4YJ97uwayy1LBZ-7" parent="iMK47A4YJ97uwayy1LBZ-6" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#9DB8F2;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="" vertex="1">
+          <mxGeometry height="160" width="133" as="geometry" />
+        </mxCell>
+        <mxCell id="iMK47A4YJ97uwayy1LBZ-8" parent="iMK47A4YJ97uwayy1LBZ-6" style="image;html=1;image=img/lib/clip_art/networking/Wireless_Router_128x128.png;labelPerimeter=1;" value="vmbr0&lt;div&gt;(public bridge,&lt;/div&gt;&lt;div&gt;x.x.61.x/169)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="80" width="80" x="26" y="20.799999999999955" as="geometry" />
+        </mxCell>
+        <mxCell id="iMK47A4YJ97uwayy1LBZ-9" connectable="0" parent="1" style="group" value="" vertex="1">
+          <mxGeometry height="160" width="150" x="379.85" y="794.8" as="geometry" />
+        </mxCell>
+        <mxCell id="iMK47A4YJ97uwayy1LBZ-10" parent="iMK47A4YJ97uwayy1LBZ-9" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#9DB8F2;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="" vertex="1">
+          <mxGeometry height="160" width="133" x="4" as="geometry" />
+        </mxCell>
+        <mxCell id="iMK47A4YJ97uwayy1LBZ-11" parent="iMK47A4YJ97uwayy1LBZ-9" style="image;html=1;image=img/lib/clip_art/networking/Wireless_Router_128x128.png;labelPerimeter=1;" value="vmbr1&lt;div&gt;(private fleet network,&lt;/div&gt;&lt;div&gt;10.0.50.0/24)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="80" width="80" x="26" y="20.799999999999955" as="geometry" />
+        </mxCell>
+        <mxCell id="iMK47A4YJ97uwayy1LBZ-12" parent="1" style="image;aspect=fixed;html=1;align=center;shadow=0;dashed=0;image=img/lib/allied_telesis/computer_and_terminals/Personal_Computer.svg;points=[[0.5,0.102,0],[0.5,0.932,0],[0.172,0.5,0],[0.997,0.576,0],[0.993,0.323,0],[0.993,0.832,0],[0,0.782,0],[0.173,0.033,0]];labelPerimeter=1;" value="fleet-01&lt;div&gt;10.0.50.10&lt;/div&gt;" vertex="1">
+          <mxGeometry height="61.800000000000004" width="45.6" x="613.35" y="874.8" as="geometry" />
+        </mxCell>
+        <mxCell id="iMK47A4YJ97uwayy1LBZ-13" parent="1" style="image;aspect=fixed;html=1;align=center;shadow=0;dashed=0;image=img/lib/allied_telesis/computer_and_terminals/Personal_Computer.svg;points=[[0.5,0.102,0],[0.5,0.932,0],[0.172,0.5,0],[0.997,0.576,0],[0.993,0.323,0],[0.993,0.832,0],[0,0.782,0],[0.173,0.033,0]];labelPerimeter=1;" value="fleet-01&lt;div&gt;10.0.50.11&lt;/div&gt;" vertex="1">
+          <mxGeometry height="61.800000000000004" width="45.6" x="696.8499999999999" y="874.8" as="geometry" />
+        </mxCell>
+        <mxCell id="iMK47A4YJ97uwayy1LBZ-14" parent="1" style="image;aspect=fixed;html=1;align=center;shadow=0;dashed=0;image=img/lib/allied_telesis/computer_and_terminals/Personal_Computer.svg;points=[[0.5,0.102,0],[0.5,0.932,0],[0.172,0.5,0],[0.997,0.576,0],[0.993,0.323,0],[0.993,0.832,0],[0,0.782,0],[0.173,0.033,0]];labelPerimeter=1;" value="fleet-01&lt;div&gt;10.0.50.12&lt;/div&gt;" vertex="1">
+          <mxGeometry height="61.800000000000004" width="45.6" x="780.85" y="874.8" as="geometry" />
+        </mxCell>
+        <mxCell id="iMK47A4YJ97uwayy1LBZ-15" edge="1" parent="1" source="iMK47A4YJ97uwayy1LBZ-10" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=blockThin;endFill=1;endSize=7;exitX=1;exitY=0.25;exitDx=0;exitDy=0;" target="iMK47A4YJ97uwayy1LBZ-14">
+          <mxGeometry relative="1" x="0.1138" as="geometry">
+            <Array as="points">
+              <mxPoint x="803.65" y="834.8" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="iMK47A4YJ97uwayy1LBZ-16" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=blockThin;endFill=1;endSize=7;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0.5;entryY=0.102;entryDx=0;entryDy=0;entryPerimeter=0;" target="iMK47A4YJ97uwayy1LBZ-13">
+          <mxGeometry relative="1" x="0.4659" as="geometry">
+            <mxPoint x="516.85" y="835.5999999999999" as="sourcePoint" />
+            <mxPoint x="803.85" y="875.5999999999999" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="iMK47A4YJ97uwayy1LBZ-17" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=blockThin;endFill=1;endSize=7;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0.5;entryY=0.102;entryDx=0;entryDy=0;entryPerimeter=0;" target="iMK47A4YJ97uwayy1LBZ-12">
+          <mxGeometry relative="1" x="-0.2729" as="geometry">
+            <Array as="points">
+              <mxPoint x="639.85" y="834.8" />
+              <mxPoint x="639.85" y="881.0999999999999" />
+            </Array>
+            <mxPoint x="516.85" y="834.8" as="sourcePoint" />
+            <mxPoint x="803.85" y="874.8" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="iMK47A4YJ97uwayy1LBZ-18" parent="1" style="image;aspect=fixed;html=1;align=center;shadow=0;dashed=0;image=img/lib/allied_telesis/computer_and_terminals/Personal_Computer.svg;points=[[0.5,0.102,0],[0.5,0.932,0],[0.172,0.5,0],[0.997,0.576,0],[0.993,0.323,0],[0.993,0.832,0],[0,0.782,0],[0.173,0.033,0]];labelPerimeter=1;" value="Zabbbix Monitoring VM&lt;div&gt;Public IP: x.x.61.171&lt;/div&gt;" vertex="1">
+          <mxGeometry height="61.800000000000004" width="45.6" x="651.25" y="614.8" as="geometry" />
+        </mxCell>
+        <mxCell id="iMK47A4YJ97uwayy1LBZ-19" edge="1" parent="1" source="iMK47A4YJ97uwayy1LBZ-7" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;entryX=-0.057;entryY=0.481;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=blockThin;endFill=1;endSize=7;" target="iMK47A4YJ97uwayy1LBZ-18">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="iMK47A4YJ97uwayy1LBZ-20" parent="1" style="image;html=1;image=img/lib/clip_art/networking/Router_128x128.png;labelPerimeter=1;" value="Proxmox Host Management&lt;div&gt;Private IP: 10.0.50.1&lt;/div&gt;" vertex="1">
+          <mxGeometry height="80" width="80" x="653.3499999999999" y="704.8" as="geometry" />
+        </mxCell>
+        <mxCell id="iMK47A4YJ97uwayy1LBZ-21" edge="1" parent="1" source="iMK47A4YJ97uwayy1LBZ-7" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.75;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=blockThin;endFill=1;endSize=7;" target="iMK47A4YJ97uwayy1LBZ-20">
+          <mxGeometry relative="1" x="0.2777" as="geometry" />
+        </mxCell>
+        <mxCell id="iMK47A4YJ97uwayy1LBZ-22" edge="1" parent="1" source="iMK47A4YJ97uwayy1LBZ-23" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.25;entryDx=0;entryDy=0;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=blockThin;endFill=1;endSize=7;" target="iMK47A4YJ97uwayy1LBZ-7">
+          <mxGeometry relative="1" x="0.1139" as="geometry">
+            <Array as="points">
+              <mxPoint x="319.85" y="543.9" />
+              <mxPoint x="319.85" y="664.8" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="iMK47A4YJ97uwayy1LBZ-23" parent="1" style="image;aspect=fixed;html=1;align=center;shadow=0;dashed=0;image=img/lib/allied_telesis/computer_and_terminals/Personal_Computer.svg;points=[[0.5,0.102,0],[0.5,0.932,0],[0.172,0.5,0],[0.997,0.576,0],[0.993,0.323,0],[0.993,0.832,0],[0,0.782,0],[0.173,0.033,0]];labelPerimeter=1;" value="External access&lt;div&gt;&lt;br&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="61.800000000000004" width="45.6" x="237.85" y="513" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="MqWJZLbcdb25tB5KmRg3" name="3.4. PXE and Alpine Image Deployment">
+    <mxGraphModel dx="1956" dy="842" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="3srrmFDXB8MBMimbcr7k-1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#9DB8F2;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="&lt;div&gt;&lt;br&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="400" width="732.15" x="144.45000000000005" y="211" as="geometry" />
+        </mxCell>
+        <mxCell id="3srrmFDXB8MBMimbcr7k-2" connectable="0" parent="1" style="group" value="" vertex="1">
+          <mxGeometry height="350" width="290" x="186.60000000000002" y="241" as="geometry" />
+        </mxCell>
+        <mxCell id="3srrmFDXB8MBMimbcr7k-3" parent="3srrmFDXB8MBMimbcr7k-2" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#9DB8F2;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="Proxmox VE Host (acting as HTTP Server)" vertex="1">
+          <mxGeometry height="350" width="290" as="geometry" />
+        </mxCell>
+        <mxCell id="3srrmFDXB8MBMimbcr7k-4" parent="3srrmFDXB8MBMimbcr7k-2" style="sketch=0;pointerEvents=1;shadow=0;dashed=0;html=1;strokeColor=none;fillColor=#505050;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;outlineConnect=0;align=center;shape=mxgraph.office.devices.hard_disk;labelPerimeter=1;" value="VirtIO Disk" vertex="1">
+          <mxGeometry height="68" width="50" x="20" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="3srrmFDXB8MBMimbcr7k-5" parent="3srrmFDXB8MBMimbcr7k-2" style="image;html=1;image=img/lib/clip_art/computers/Server_Rack_Empty_128x128.png;labelPerimeter=1;" value="TFTP Server" vertex="1">
+          <mxGeometry height="74" width="69.46" x="95" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="3srrmFDXB8MBMimbcr7k-6" parent="3srrmFDXB8MBMimbcr7k-2" style="shape=image;html=1;verticalAlign=top;verticalLabelPosition=bottom;labelBackgroundColor=#ffffff;imageAspect=0;aspect=fixed;image=https://icons.diagrams.net/assets/tp-link/1/Data_Center.svg;labelPerimeter=1;" value="Proxmox Host&lt;div&gt;(acting as Dnsmasq Server,&lt;/div&gt;&lt;div&gt;10.0.50.1)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="68" width="89.4" x="89.75999999999999" y="22" as="geometry" />
+        </mxCell>
+        <mxCell id="3srrmFDXB8MBMimbcr7k-7" parent="3srrmFDXB8MBMimbcr7k-2" style="sketch=0;pointerEvents=1;shadow=0;dashed=0;html=1;strokeColor=none;fillColor=#005F4B;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.veeam2.ram;labelPerimeter=1;" value="RAMdisk" vertex="1">
+          <mxGeometry height="45" width="83" x="190" y="234.5" as="geometry" />
+        </mxCell>
+        <mxCell id="3srrmFDXB8MBMimbcr7k-8" edge="1" parent="1" source="3srrmFDXB8MBMimbcr7k-10" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=blockThin;endFill=1;endSize=7;" target="3srrmFDXB8MBMimbcr7k-14">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="3srrmFDXB8MBMimbcr7k-9" connectable="0" parent="3srrmFDXB8MBMimbcr7k-8" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="3. Alpine Linux&amp;nbsp;&lt;div&gt;Ramdisk OS loads&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="0.1157" y="3" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="3srrmFDXB8MBMimbcr7k-10" parent="1" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#9DB8F2;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="" vertex="1">
+          <mxGeometry height="115" width="127" x="725.9" y="296" as="geometry" />
+        </mxCell>
+        <mxCell id="3srrmFDXB8MBMimbcr7k-11" edge="1" parent="1" source="3srrmFDXB8MBMimbcr7k-13" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=blockThin;endFill=1;endSize=7;" target="3srrmFDXB8MBMimbcr7k-6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="3srrmFDXB8MBMimbcr7k-12" connectable="0" parent="3srrmFDXB8MBMimbcr7k-11" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="1. DHCP / TFTP Request" vertex="1">
+          <mxGeometry relative="1" x="-0.6687" y="-1" as="geometry">
+            <mxPoint x="37" y="-1" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="3srrmFDXB8MBMimbcr7k-13" parent="1" style="image;aspect=fixed;html=1;align=center;shadow=0;dashed=0;image=img/lib/allied_telesis/computer_and_terminals/Personal_Computer.svg;points=[[0.5,0.102,0],[0.5,0.932,0],[0.172,0.5,0],[0.997,0.576,0],[0.993,0.323,0],[0.993,0.832,0],[0,0.782,0],[0.173,0.033,0]];labelPerimeter=1;" value="External access&lt;div&gt;&lt;br&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="61.800000000000004" width="45.6" x="-59" y="266.10000000000014" as="geometry" />
+        </mxCell>
+        <mxCell id="3srrmFDXB8MBMimbcr7k-14" parent="1" style="sketch=0;pointerEvents=1;shadow=0;dashed=0;html=1;strokeColor=none;fillColor=#005F4B;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.veeam2.ram;labelPerimeter=1;" value="RAMdisk" vertex="1">
+          <mxGeometry height="45" width="83" x="486.6" y="331" as="geometry" />
+        </mxCell>
+        <mxCell id="3srrmFDXB8MBMimbcr7k-15" parent="1" style="image;aspect=fixed;html=1;align=center;shadow=0;dashed=0;image=img/lib/allied_telesis/computer_and_terminals/Personal_Computer.svg;points=[[0.5,0.102,0],[0.5,0.932,0],[0.172,0.5,0],[0.997,0.576,0],[0.993,0.323,0],[0.993,0.832,0],[0,0.782,0],[0.173,0.033,0]];labelPerimeter=1;" value="Fleet VM&lt;div&gt;(awaitng OS)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="61.800000000000004" width="45.6" x="766.6" y="304.20000000000005" as="geometry" />
+        </mxCell>
+        <mxCell id="3srrmFDXB8MBMimbcr7k-16" edge="1" parent="1" source="3srrmFDXB8MBMimbcr7k-6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=blockThin;endFill=1;endSize=7;" target="3srrmFDXB8MBMimbcr7k-10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="3srrmFDXB8MBMimbcr7k-17" connectable="0" parent="3srrmFDXB8MBMimbcr7k-16" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="2. Boot Image" vertex="1">
+          <mxGeometry relative="1" x="-0.0455" y="-1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="3srrmFDXB8MBMimbcr7k-18" edge="1" parent="1" source="3srrmFDXB8MBMimbcr7k-10" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.75;exitDx=0;exitDy=0;entryX=1;entryY=0.395;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=blockThin;endFill=1;endSize=7;" target="3srrmFDXB8MBMimbcr7k-7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="3srrmFDXB8MBMimbcr7k-19" connectable="0" parent="3srrmFDXB8MBMimbcr7k-18" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="4. RAMDisk initiates HTTP Download&amp;nbsp;&lt;div&gt;of raw Alpine image&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="0.0962" y="4" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="3srrmFDXB8MBMimbcr7k-20" edge="1" parent="1" source="3srrmFDXB8MBMimbcr7k-10" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.99;entryY=0.859;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=blockThin;endFill=1;endSize=7;" target="3srrmFDXB8MBMimbcr7k-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="3srrmFDXB8MBMimbcr7k-21" connectable="0" parent="3srrmFDXB8MBMimbcr7k-20" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="5. Image Deployment Complete,&lt;div&gt;VM Powers off&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.0211" y="-2" as="geometry">
+            <mxPoint x="-1" as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="eis0Nl5S1QZgOXFHOC9E" name="Page-4">
+    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="Csyn2_GG4aQW2i6lqjvc" name="Page-5">
+    <mxGraphModel dx="1129" dy="842" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="sSENuBWzniY9FZv06r-5-1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#9DB8F2;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="&lt;div&gt;&lt;br&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="400" width="732.15" x="363.45000000000005" y="740" as="geometry" />
+        </mxCell>
+        <mxCell id="sSENuBWzniY9FZv06r-5-2" connectable="0" parent="1" style="group" value="" vertex="1">
+          <mxGeometry height="350" width="290" x="405.5999999999999" y="770" as="geometry" />
+        </mxCell>
+        <mxCell id="sSENuBWzniY9FZv06r-5-3" parent="sSENuBWzniY9FZv06r-5-2" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#9DB8F2;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="Proxmox VE Host (acting as HTTP Server)" vertex="1">
+          <mxGeometry height="350" width="290" as="geometry" />
+        </mxCell>
+        <mxCell id="sSENuBWzniY9FZv06r-5-4" parent="sSENuBWzniY9FZv06r-5-2" style="sketch=0;pointerEvents=1;shadow=0;dashed=0;html=1;strokeColor=none;fillColor=#505050;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;outlineConnect=0;align=center;shape=mxgraph.office.devices.hard_disk;labelPerimeter=1;" value="VirtIO Disk" vertex="1">
+          <mxGeometry height="68" width="50" x="20" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="sSENuBWzniY9FZv06r-5-5" parent="sSENuBWzniY9FZv06r-5-2" style="image;html=1;image=img/lib/clip_art/computers/Server_Rack_Empty_128x128.png;labelPerimeter=1;" value="TFTP Server" vertex="1">
+          <mxGeometry height="74" width="69.46" x="95" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="sSENuBWzniY9FZv06r-5-6" parent="sSENuBWzniY9FZv06r-5-2" style="shape=image;html=1;verticalAlign=top;verticalLabelPosition=bottom;labelBackgroundColor=#ffffff;imageAspect=0;aspect=fixed;image=https://icons.diagrams.net/assets/tp-link/1/Data_Center.svg;labelPerimeter=1;" value="Proxmox Host&lt;div&gt;(acting as Dnsmasq Server,&lt;/div&gt;&lt;div&gt;10.0.50.1)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="68" width="89.4" x="89.75999999999999" y="22" as="geometry" />
+        </mxCell>
+        <mxCell id="sSENuBWzniY9FZv06r-5-7" parent="sSENuBWzniY9FZv06r-5-2" style="sketch=0;pointerEvents=1;shadow=0;dashed=0;html=1;strokeColor=none;fillColor=#005F4B;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.veeam2.ram;labelPerimeter=1;" value="RAMdisk" vertex="1">
+          <mxGeometry height="45" width="83" x="190" y="234.5" as="geometry" />
+        </mxCell>
+        <mxCell id="sSENuBWzniY9FZv06r-5-8" edge="1" parent="1" source="sSENuBWzniY9FZv06r-5-10" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=blockThin;endFill=1;endSize=7;" target="sSENuBWzniY9FZv06r-5-14">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sSENuBWzniY9FZv06r-5-9" connectable="0" parent="sSENuBWzniY9FZv06r-5-8" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="3. Alpine Linux&amp;nbsp;&lt;div&gt;Ramdisk OS loads&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="0.1157" y="3" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sSENuBWzniY9FZv06r-5-10" parent="1" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#9DB8F2;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="" vertex="1">
+          <mxGeometry height="115" width="127" x="944.9000000000001" y="825" as="geometry" />
+        </mxCell>
+        <mxCell id="sSENuBWzniY9FZv06r-5-11" edge="1" parent="1" source="sSENuBWzniY9FZv06r-5-13" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=blockThin;endFill=1;endSize=7;" target="sSENuBWzniY9FZv06r-5-6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sSENuBWzniY9FZv06r-5-12" connectable="0" parent="sSENuBWzniY9FZv06r-5-11" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="1. DHCP / TFTP Request" vertex="1">
+          <mxGeometry relative="1" x="-0.6687" y="-1" as="geometry">
+            <mxPoint x="37" y="-1" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sSENuBWzniY9FZv06r-5-13" parent="1" style="image;aspect=fixed;html=1;align=center;shadow=0;dashed=0;image=img/lib/allied_telesis/computer_and_terminals/Personal_Computer.svg;points=[[0.5,0.102,0],[0.5,0.932,0],[0.172,0.5,0],[0.997,0.576,0],[0.993,0.323,0],[0.993,0.832,0],[0,0.782,0],[0.173,0.033,0]];labelPerimeter=1;" value="External access&lt;div&gt;&lt;br&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="61.800000000000004" width="45.6" x="160" y="795.1000000000001" as="geometry" />
+        </mxCell>
+        <mxCell id="sSENuBWzniY9FZv06r-5-14" parent="1" style="sketch=0;pointerEvents=1;shadow=0;dashed=0;html=1;strokeColor=none;fillColor=#005F4B;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.veeam2.ram;labelPerimeter=1;" value="RAMdisk" vertex="1">
+          <mxGeometry height="45" width="83" x="705.5999999999999" y="860" as="geometry" />
+        </mxCell>
+        <mxCell id="sSENuBWzniY9FZv06r-5-15" parent="1" style="image;aspect=fixed;html=1;align=center;shadow=0;dashed=0;image=img/lib/allied_telesis/computer_and_terminals/Personal_Computer.svg;points=[[0.5,0.102,0],[0.5,0.932,0],[0.172,0.5,0],[0.997,0.576,0],[0.993,0.323,0],[0.993,0.832,0],[0,0.782,0],[0.173,0.033,0]];labelPerimeter=1;" value="Fleet VM&lt;div&gt;(awaitng OS)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="61.800000000000004" width="45.6" x="985.5999999999999" y="833.2" as="geometry" />
+        </mxCell>
+        <mxCell id="sSENuBWzniY9FZv06r-5-16" edge="1" parent="1" source="sSENuBWzniY9FZv06r-5-6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=blockThin;endFill=1;endSize=7;" target="sSENuBWzniY9FZv06r-5-10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sSENuBWzniY9FZv06r-5-17" connectable="0" parent="sSENuBWzniY9FZv06r-5-16" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="2. Boot Image" vertex="1">
+          <mxGeometry relative="1" x="-0.0455" y="-1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sSENuBWzniY9FZv06r-5-18" edge="1" parent="1" source="sSENuBWzniY9FZv06r-5-10" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.75;exitDx=0;exitDy=0;entryX=1;entryY=0.395;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=blockThin;endFill=1;endSize=7;" target="sSENuBWzniY9FZv06r-5-7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sSENuBWzniY9FZv06r-5-19" connectable="0" parent="sSENuBWzniY9FZv06r-5-18" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="4. RAMDisk initiates HTTP Download&amp;nbsp;&lt;div&gt;of raw Alpine image&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="0.0962" y="4" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sSENuBWzniY9FZv06r-5-20" edge="1" parent="1" source="sSENuBWzniY9FZv06r-5-10" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.99;entryY=0.859;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=blockThin;endFill=1;endSize=7;" target="sSENuBWzniY9FZv06r-5-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sSENuBWzniY9FZv06r-5-21" connectable="0" parent="sSENuBWzniY9FZv06r-5-20" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="5. Image Deployment Complete,&lt;div&gt;VM Powers off&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.0211" y="-2" as="geometry">
+            <mxPoint x="-1" as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
