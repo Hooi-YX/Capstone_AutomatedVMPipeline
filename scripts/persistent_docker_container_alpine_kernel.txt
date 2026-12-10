@@ -1,0 +1,47 @@
+
+
+#This documents the exact steps to create a alpine docker container for continuous building and testing
+
+## REQUIREMENTS
+
+#docker installed
+
+## PROCESS
+
+#install alpine container
+
+docker run -it --name alpine   -v "$(pwd)/init_custom:/init_custom"   -v "$(realpath ..)/output:/output"   alpine:3.22
+
+*** replace the two volumes with the actual location of your desired init script and output location
+
+# install dependencies
+
+apk add --no-cache mkinitfs wget busybox-extras linux-virt
+
+# compressed kernel image
+
+cp /boot/vmlinuz-virt /output
+
+# mkinitfs -i and -o option does not work - hence copy to and fro from default init and output locations
+
+cp /init_custom /usr/share/mkinitfs/initramfs-init
+
+chmod +x /usr/share/mkinitfs/initramfs-init
+mkdir -p /boot
+
+# build custom userspace features
+mkinitfs -k 6.12.119-0-virt -F 'base dhcp busybox https virtio qemu-img' -l
+
+# mkinitfs -i and -o option does not work - hence copy to and fro from default init and output locations
+cp /boot/initramfs-virt /output/initramfs-custom
+
+### image testing - verify whether init script and features are in
+
+#install helpful testing packages
+apk add modloop file tree qemu-img pax-utils
+
+mkdir -p /tmp/initramfs-manual
+gzip -dc /boot/initramfs-virt | cpio -idmv -D /tmp/initramfs-manual
+
+#eg. check qemu-img
+ls -l usr/bin/qemu-img
