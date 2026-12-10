@@ -4,3 +4,6 @@
 [submodule "alpine/alpine-make-vm-image"]
 	path = alpine/alpine-make-vm-image
 	url = https://github.com/alpinelinux/alpine-make-vm-image
+[submodule "capstone_kernel_initramfs"]
+	path = capstone_kernel_initramfs
+	url = https://github.com/Hooi-YX/capstone_kernel_initramfs
